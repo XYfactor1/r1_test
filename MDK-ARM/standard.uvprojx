@@ -503,6 +503,11 @@
               <FilePath>..\bsp\boards\drv_dr16.c</FilePath>
             </File>
             <File>
+              <FileName>drv_ibus.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\bsp\boards\drv_ibus.c</FilePath>
+            </File>
+            <File>
               <FileName>drv_flash.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\bsp\boards\drv_flash.c</FilePath>
@@ -743,9 +748,9 @@
           <GroupName>algorithm</GroupName>
           <Files>
             <File>
-              <FileName>mecanum.c</FileName>
+              <FileName>omni.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\components\algorithm\mecanum.c</FilePath>
+              <FilePath>..\components\algorithm\omni.c</FilePath>
             </File>
             <File>
               <FileName>pid.c</FileName>

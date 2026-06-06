@@ -39,3 +39,19 @@ build/*
 MDK-ARM/DebugConfig/*
 MDK-ARM/RTE/*
 .vscode/*
+
+# CLion / JetBrains
+.idea/
+cmake-build-*/
+.clion-check/
+
+# Firmware build outputs
+*.elf
+*.bin
+*.hex
+*.lss
+MDK-ARM/bin/*
+
+# Local tooling metadata
+.codex
+.codex/

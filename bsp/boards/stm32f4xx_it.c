@@ -25,8 +25,8 @@
 #include "task.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "board.h"
 #include "drv_uart.h"
-#include "drv_dr16.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -280,7 +280,11 @@ void USART1_IRQHandler(void)
 void USART3_IRQHandler(void)
 {
     /* USER CODE BEGIN USART3_IRQn 0 */
+#if (RC_INPUT_MODE == RC_INPUT_MODE_DR16)
     dr16_uart_rx_data_handle(&huart3);
+#elif (RC_INPUT_MODE == RC_INPUT_MODE_IBUS)
+    ibus_uart_rx_data_handle(&huart3);
+#endif
     /* USER CODE END USART3_IRQn 0 */
     HAL_UART_IRQHandler(&huart3);
     /* USER CODE BEGIN USART3_IRQn 1 */

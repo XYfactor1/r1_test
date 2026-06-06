@@ -10,7 +10,7 @@
 **   head file
 */
 
-#include "mf_crc.h"
+#include "MF_CRC.h"
 
 /*******************************************************************************
 *                      CRC8  functions algorithm  liboray                     *

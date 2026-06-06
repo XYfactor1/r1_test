@@ -20,6 +20,7 @@
 
 #include "dbus.h"
 #include "drv_dr16.h"
+#include "drv_ibus.h"
 
 //DBUS: dr16
 #define DBUS_MSG  0
@@ -33,7 +34,10 @@
 #define UWB_MSG   2
 #define UWB_MSG_LEN sizeof(struct uwb_data)
 
-#endif //__EVENT_H__
+//IBUS
+#define IBUS_MSG  3
+#define IBUS_MSG_LEN IBUS_DATA_LEN
 
+#endif //__EVENT_H__
 
 

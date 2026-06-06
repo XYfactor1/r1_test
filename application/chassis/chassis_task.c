@@ -155,8 +155,8 @@ int32_t chassis_angle_broadcast(void *argv)
 {
     int32_t s_yaw, s_yaw_rate;
 
-    s_yaw = chassis.mecanum.gyro.yaw_gyro_angle * 1000;
-    s_yaw_rate = chassis.mecanum.gyro.yaw_gyro_rate * 1000;
+    s_yaw = chassis.omni.gyro.yaw_gyro_angle * 1000;
+    s_yaw_rate = chassis.omni.gyro.yaw_gyro_rate * 1000;
 
     uint8_t data[8];
     data[0] = s_yaw >> 24;

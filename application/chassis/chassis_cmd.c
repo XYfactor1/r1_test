@@ -62,7 +62,7 @@ int32_t chassis_speed_ctrl(uint8_t *buff, uint16_t len)
     {
         chassis_t p_chassis = get_chassis();
         struct cmd_chassis_speed *p_speed = (struct cmd_chassis_speed *)buff;
-        chassis_set_offset(p_chassis, p_speed->rotate_x_offset, p_speed->rotate_x_offset);
+        chassis_set_offset(p_chassis, p_speed->rotate_x_offset, p_speed->rotate_y_offset);
         chassis_set_acc(p_chassis, 0, 0, 0);
         chassis_set_speed(p_chassis, p_speed->vx, p_speed->vy, p_speed->vw / 10.0f);
 
@@ -87,7 +87,7 @@ int32_t chassis_spd_acc_ctrl(uint8_t *buff, uint16_t len)
     {
         chassis_t p_chassis = get_chassis();
         struct cmd_chassis_spd_acc *p_acc = (struct cmd_chassis_spd_acc *)buff;
-        chassis_set_offset(p_chassis, p_acc->rotate_x_offset, p_acc->rotate_x_offset);
+        chassis_set_offset(p_chassis, p_acc->rotate_x_offset, p_acc->rotate_y_offset);
         chassis_set_acc(p_chassis, p_acc->ax, p_acc->ay, p_acc->wz / 10.0f);
         chassis_set_speed(p_chassis, p_acc->vx, p_acc->vy, p_acc->vw / 10.0f);
 

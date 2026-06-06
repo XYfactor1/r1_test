@@ -28,12 +28,21 @@
 
 #include "drv_can.h"
 #include "drv_dr16.h"
+#include "drv_ibus.h"
 #include "drv_flash.h"
 #include "drv_imu.h"
 #include "drv_io.h"
 #include "drv_uart.h"
 #include "usbd_cdc_if.h"
 #include "usb_device.h"
+
+#define RC_INPUT_MODE_DR16 0
+#define RC_INPUT_MODE_IBUS 1
+
+#ifndef RC_INPUT_MODE
+    #define RC_INPUT_MODE RC_INPUT_MODE_IBUS
+#endif
+
 void board_config(void);
 
 #endif // __BOARD__

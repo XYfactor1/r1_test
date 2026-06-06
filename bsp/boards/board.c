@@ -37,10 +37,13 @@ static struct app_manage *board_app;
 
 static publisher_t dbusPub;
 static publisher_t uwbPub;
+static publisher_t ibusPub;
 
 static int32_t motor_canstd_send(enum device_can can, struct can_msg msg);
 static int32_t motor_can_output_1ms(void *argc);
 static int32_t uwb_rcv_callback(CAN_RxHeaderTypeDef *header, uint8_t *rx_data);
+
+volatile uint32_t ibus_debug_frame_count;
 
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 {
@@ -95,6 +98,31 @@ int32_t dr16_forward_by_can(uint8_t *buff, uint16_t len)
     protocol_send(PROTOCOL_BROADCAST_ADDR, CMD_RC_DATA_FORWORD, buff, len);
     return 0;
 }
+
+#if (RC_INPUT_MODE == RC_INPUT_MODE_IBUS)
+int32_t ibus_rx_data_by_uart(uint8_t *buff, uint16_t len)
+{
+    if ((buff == NULL) || (len != IBUS_MSG_LEN))
+    {
+        return -1;
+    }
+
+    EventMsgPost(&ibusPub, buff, IBUS_MSG_LEN);
+    ibus_debug_frame_count++;
+
+    if ((ibus_debug_frame_count == 1u) || ((ibus_debug_frame_count % 100u) == 0u))
+    {
+        log_i("ibus ok cnt:%lu ch1:%u ch2:%u ch3:%u ch4:%u",
+              (unsigned long)ibus_debug_frame_count,
+              ibus_channel_parse(buff, 1u),
+              ibus_channel_parse(buff, 2u),
+              ibus_channel_parse(buff, 3u),
+              ibus_channel_parse(buff, 4u));
+    }
+
+    return 0;
+}
+#endif
 
 /**
   * @brief  usb vcp interupt
@@ -215,6 +243,8 @@ void board_config(void)
     EventPostInit(&dbusPub, DBUS_MSG, DBUS_MSG_LEN);
     /* UWB message */
     EventPostInit(&uwbPub, UWB_MSG, UWB_MSG_LEN);
+    /* IBUS message */
+    EventPostInit(&ibusPub, IBUS_MSG, IBUS_MSG_LEN);
 
     soft_timer_register(usb_tx_flush, NULL, 1);
     soft_timer_register(beep_ctrl_times, NULL, 1);
@@ -223,10 +253,14 @@ void board_config(void)
     motor_can_send_register(motor_canstd_send);
     soft_timer_register(motor_can_output_1ms, NULL, 1);
 
-    /* dbus callback init */
+    /* remote control callback init */
+#if (RC_INPUT_MODE == RC_INPUT_MODE_DR16)
     dr16_uart_init(dr16_rx_data_by_uart, dr16_forward_by_can);
     /* dbus data cmd register */
     protocol_rcv_cmd_register(CMD_RC_DATA_FORWORD, dr16_rx_data_by_can);
+#elif (RC_INPUT_MODE == RC_INPUT_MODE_IBUS)
+    ibus_uart_init(ibus_rx_data_by_uart, NULL);
+#endif
 
     /* referee protocol init */
     referee_param_init(usart1_transmit, NULL, referee_cmd_handle);

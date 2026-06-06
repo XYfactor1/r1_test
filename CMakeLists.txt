@@ -44,6 +44,7 @@ set(sdk_sources
     bsp/boards/drv_bmi088.c
     bsp/boards/drv_can.c
     bsp/boards/drv_dr16.c
+    bsp/boards/drv_ibus.c
     bsp/boards/drv_flash.c
     bsp/boards/drv_io.c
     bsp/boards/drv_uart.c
@@ -59,7 +60,7 @@ set(sdk_sources
     bsp/cubemx/Core/Src/rng.c
     bsp/cubemx/Core/Src/spi.c
     bsp/cubemx/Core/Src/stm32f4xx_hal_msp.c
-    bsp/cubemx/Core/Src/stm32f4xx_hal_timebase_tim.c
+    bsp/cubemx/Core/Src/stm32f4xx_hal_timebase_TIM.c
     bsp/cubemx/Core/Src/system_stm32f4xx.c
     bsp/cubemx/Core/Src/tim.c
     bsp/cubemx/Core/Src/usart.c
@@ -105,7 +106,7 @@ set(sdk_sources
     bsp/cubemx/USB_DEVICE/App/usb_device.c
     bsp/cubemx/USB_DEVICE/App/usbd_desc.c
     bsp/cubemx/USB_DEVICE/Target/usbd_conf.c
-    components/algorithm/mecanum.c
+    components/algorithm/omni.c
     components/algorithm/pid.c
     components/algorithm/ramp.c
     components/bmi088/AHRS_middleware.c
@@ -238,4 +239,3 @@ add_custom_target(${lss_file} DEPENDS ${elf_file} COMMAND ${ARM_OBJDUMP_EXECUTAB
 add_custom_target(${hex_file} DEPENDS ${elf_file} COMMAND ${ARM_OBJCOPY_EXECUTABLE} -Oihex ${elf_file} ${hex_file})
 add_custom_target(${bin_file} DEPENDS ${elf_file} COMMAND ${ARM_OBJCOPY_EXECUTABLE} -Obinary ${elf_file} ${bin_file})
 add_custom_target(${application_name} ALL DEPENDS ${elf_file}-size ${bin_file} ${hex_file} ${lss_file})
-

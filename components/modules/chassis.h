@@ -25,7 +25,7 @@
 #endif
 
 #include "motor.h"
-#include "mecanum.h"
+#include "omni.h"
 #include "pid.h"
 #include "single_gyro.h"
 
@@ -40,7 +40,7 @@ struct chassis_acc
 
 struct chassis
 {
-    struct mecanum mecanum;
+    struct omni omni;
     struct chassis_acc acc;
     struct pid motor_pid[4];
 

@@ -21,7 +21,7 @@
 #include "fifo.h"
 #include "linux_list.h"
 #include "mem_mang.h"
-#include "mf_crc.h"
+#include "MF_CRC.h"
 
 typedef enum
 {
